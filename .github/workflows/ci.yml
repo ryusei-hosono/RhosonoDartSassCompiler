@@ -33,8 +33,30 @@ jobs:
       - name: Validate composer.json
         run: composer validate --no-check-publish
 
+  phpunit:
+    name: PHPUnit (PHP 8.4)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: curl, dom, gd, intl, mbstring, zip
+          coverage: none
+
+      - name: Install dependencies for unit tests
+        run: |
+          composer config --no-plugins allow-plugins.symfony/runtime true
+          composer require --dev --no-scripts --no-plugins --update-with-all-dependencies phpunit/phpunit:^10.5
+
+      - name: Run PHPUnit
+        run: vendor/bin/phpunit -c phpunit.xml.dist
+
   extension-validate:
-    name: Shopware Extension Verifier
+    name: Shopware Extension Verifier (PHPStan max)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository

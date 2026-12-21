@@ -184,7 +184,7 @@ final class DartSassCompiler extends AbstractScssCompiler
     }
 
     /**
-     * @param array<int, mixed> $importPaths
+     * @param array<mixed> $importPaths
      *
      * @return list<string>
      */

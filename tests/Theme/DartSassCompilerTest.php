@@ -398,10 +398,11 @@ final class DartSassCompilerTest extends TestCase
         );
         sort($matches);
 
-        return array_values($matches);
+        return $matches;
     }
 }
 
+// @phpstan-ignore shopware.internalClassExtends (Test double for decorated ScssPhpCompiler)
 final class RecordingInnerCompiler extends AbstractScssCompiler
 {
     public int $calls = 0;
@@ -440,7 +441,7 @@ final class RecordingLogger extends AbstractLogger
     public function log($level, string|\Stringable $message, array $context = []): void
     {
         $this->records[] = [
-            'level' => (string) $level,
+            'level' => \is_scalar($level) || $level instanceof \Stringable ? (string) $level : \get_debug_type($level),
             'message' => (string) $message,
             'context' => $context,
         ];
