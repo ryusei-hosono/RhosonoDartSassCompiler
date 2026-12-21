@@ -11,6 +11,24 @@ A lightweight, MIT-licensed Shopware 6 plugin that decorates Shopware's default 
 - **Safe automatic fallback:** Checks `proc_open` availability (including `ini_get('disable_functions')`), binary existence/executability, and Dart Sass exit codes. Any failure logs a warning and falls back seamlessly to `ScssPhpCompiler`.
 - **Simple runtime controls:** Override the binary path with `RHOSONO_DART_SASS_BIN` or opt out completely with `RHOSONO_DART_SASS_DISABLE`.
 
+## Benchmarks
+
+Measured 1:1 on a real Shopware 6.7 storefront theme (parent + child theme, 40 to 42 SCSS `@import` entries, Apple Silicon MacBook Pro M1 Max locally and Debian x86_64 AMD Ryzen 7 7700 / PHP 8.4 on managed hosting):
+
+| Environment | Scope | `scssphp` (baseline) | `RhosonoDartSassCompiler` | Speedup |
+| --- | --- | --- | --- | --- |
+| Docker Desktop (macOS ARM64) | `theme:compile --only=<id>` (42 imports) | `9.90 s` | n/a | baseline |
+| OrbStack (macOS ARM64, musl) | `theme:compile --only=<id>` (42 imports) | `7.47 s` | **`3.32 s`** | **2.25× faster** (`-55.6%`) |
+| OrbStack (macOS ARM64, musl) | `theme:compile --active-only` (3 channels) | `17.22 s` | **`7.76 s`** | **2.22× faster** (vs. `24.42 s` on Docker Desktop) |
+| Managed Linux hosting (Debian x86_64, Ryzen 7 7700, PHP 8.4) | Pure SCSS compile (40 imports, compressed) | `3.84 s` | **`0.72 s`** | **5.32× faster** (`-81.2%`) |
+
+Full methodology, compatibility notes (`~vendor`, `musl` vs. `glibc`, `SCSSValidator`), and comparison against Rust-based alternatives:
+
+- **Blog post (EN):** [Shopware 6 Theme Compilation Without PHP Overhead: AbstractScssCompiler and Dart Sass Benchmarks](https://rhosono.com/en/blog/shopware-6-dart-sass-abstract-scss-compiler-benchmarks)
+- **Blog post (DE):** [Shopware 6 Theme-Compile ohne PHP-Bremse: AbstractScssCompiler und Dart Sass im Benchmark](https://rhosono.com/de/blog/shopware-6-dart-sass-abstract-scss-compiler-benchmarks)
+- **Blog post (JA):** [PHPのボトルネックなしでのShopware 6テーマコンパイル: AbstractScssCompilerとDart Sassベンチマーク](https://rhosono.com/ja/blog/shopware-6-dart-sass-abstract-scss-compiler-benchmarks)
+- **Companion plugin for multi-channel shops:** [RhosonoParallelThemeCompile](https://github.com/ryusei-hosono/RhosonoParallelThemeCompile) ([Packagist](https://packagist.org/packages/rhosono/parallel-theme-compile))
+
 ## Requirements
 
 - PHP `>= 8.2`
