@@ -1,0 +1,12 @@
+services:
+    _defaults:
+        autowire: false
+        autoconfigure: false
+
+    Rhosono\DartSassCompiler\Theme\DartSassCompiler:
+        decorates: Shopware\Storefront\Theme\ScssPhpCompiler
+        arguments:
+            $inner: '@.inner'
+            $logger: '@logger'
+            $projectDir: '%kernel.project_dir%'
+            $cacheDir: '%kernel.cache_dir%'

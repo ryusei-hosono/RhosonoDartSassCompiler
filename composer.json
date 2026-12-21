@@ -1,0 +1,58 @@
+{
+  "name": "rhosono/dart-sass-compiler",
+  "description": "Decorates Shopware's ScssPhpCompiler with a standalone native Dart Sass binary and falls back to ScssPhpCompiler.",
+  "version": "1.0.0",
+  "type": "shopware-platform-plugin",
+  "license": "MIT",
+  "keywords": [
+    "shopware",
+    "shopware-plugin",
+    "sass",
+    "dart-sass",
+    "scss",
+    "theme",
+    "performance"
+  ],
+  "homepage": "https://rhosono.com",
+  "authors": [
+    {
+      "name": "Ryusei Hosono",
+      "email": "96hosono@gmail.com",
+      "role": "Manufacturer"
+    }
+  ],
+  "require": {
+    "php": ">=8.2",
+    "shopware/core": "~6.7.0",
+    "shopware/storefront": "~6.7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Rhosono\\DartSassCompiler\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Rhosono\\DartSassCompiler\\Tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "shopware-plugin-class": "Rhosono\\DartSassCompiler\\RhosonoDartSassCompiler",
+    "label": {
+      "de-DE": "Rhosono Dart Sass Compiler",
+      "en-GB": "Rhosono Dart Sass Compiler"
+    },
+    "description": {
+      "de-DE": "Ersetzt den Standard-ScssPhpCompiler per Symfony-DI-Decorator durch eine gebundelte native Dart-Sass-Binary mit sauberer ~vendor-Auflösung und automatischem PHP-Fallback.",
+      "en-GB": "Decorates Shopware's default ScssPhpCompiler via Symfony DI with a bundled native Dart Sass binary, clean ~vendor alias resolution, and automatic PHP fallback."
+    },
+    "manufacturerLink": {
+      "de-DE": "https://rhosono.com",
+      "en-GB": "https://rhosono.com"
+    },
+    "supportLink": {
+      "de-DE": "mailto:96hosono@gmail.com",
+      "en-GB": "mailto:96hosono@gmail.com"
+    }
+  }
+}
