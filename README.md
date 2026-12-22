@@ -13,14 +13,16 @@ A lightweight, MIT-licensed Shopware 6 plugin that decorates Shopware's default 
 
 ## Benchmarks
 
-Measured 1:1 on a real Shopware 6.7 storefront theme (parent + child theme, 40 to 42 SCSS `@import` entries, Apple Silicon MacBook Pro M1 Max locally and Debian x86_64 AMD Ryzen 7 7700 / PHP 8.4 on managed hosting):
+Measured across **two anonymized Shopware 6.7 storefronts** (installed via Packagist `v1.0.0`, PHP `8.4.28` and `8.5.14`, local OrbStack ARM64) plus a **managed Linux hosting server** (Debian `x86_64`, AMD Ryzen 7 7700, PHP `8.4`):
 
-| Environment | Scope | `scssphp` (baseline) | `RhosonoDartSassCompiler` | Speedup |
-| --- | --- | --- | --- | --- |
-| Docker Desktop (macOS ARM64) | `theme:compile --only=<id>` (42 imports) | `9.90 s` | n/a | baseline |
-| OrbStack (macOS ARM64, musl) | `theme:compile --only=<id>` (42 imports) | `7.47 s` | **`3.32 s`** | **2.25× faster** (`-55.6%`) |
-| OrbStack (macOS ARM64, musl) | `theme:compile --active-only` (3 channels) | `17.22 s` | **`7.76 s`** | **2.22× faster** (vs. `24.42 s` on Docker Desktop) |
-| Managed Linux hosting (Debian x86_64, Ryzen 7 7700, PHP 8.4) | Pure SCSS compile (40 imports, compressed) | `3.84 s` | **`0.72 s`** | **5.32× faster** (`-81.2%`) |
+| Environment | Shopware / PHP | Scope | `scssphp` (baseline) | `RhosonoDartSassCompiler` | Speedup |
+| --- | --- | --- | ---: | ---: | ---: |
+| **Store A** (OrbStack, `musl arm64`) | `6.7.17.0` / `8.4.28` | `theme:compile --active-only --sync` (3 channels) | `20.98 s` | `14.70 s` | **1.43×** (`-30.0%`) |
+| **Store A** + `RhosonoParallelThemeCompile` | `6.7.17.0` / `8.4.28` | `theme:compile --active-only --parallel --workers=4` | `20.98 s` | **`8.98 s`** | **2.34×** (`-57.2%`) |
+| **Store B** (OrbStack, `musl arm64`, warm avg) | `6.7.16.2` / `8.5.14` | `theme:compile --active-only --sync` (2 channels) | `10.26 s` | **`4.59 s`** | **2.24×** (`-55.3%`) |
+| **Managed Linux** (Debian `x86_64`, Ryzen 7 7700) | `6.7.16.2` / `8.4` | Pure SCSS compile (40 imports, compressed) | `3.84 s` | **`0.72 s`** | **5.32×** (`-81.2%`) |
+
+See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for full run breakdowns, cold vs. warm timings, CSS output size comparisons (`+0.63%` to `+0.82%`), and earlier single-channel series (`7.47 s → 3.32 s`, **2.25×**).
 
 Full methodology, compatibility notes (`~vendor`, `musl` vs. `glibc`, `SCSSValidator`), and comparison against Rust-based alternatives:
 
