@@ -8,6 +8,11 @@ Thank you for considering a contribution! Please read and follow our [Code of Co
 - **Scope:** Keep changes minimal, focused, and free of Shopware core modifications or unnecessary runtime dependencies.
 - **Compatibility:** This branch targets Shopware `~6.7.0` and PHP `>= 8.2`. Avoid breaking changes in `1.x` releases.
 - **Fallback safety:** Never break Shopware's automatic fallback to `ScssPhpCompiler` when native execution is unavailable, disabled, or fails.
+- **Comments & PHPDocs:**
+  - Do not write WHAT-comments or redundant PHPDocs that restate code, method names, or native PHP/JS/TS types.
+  - Keep PHPDoc type annotations (`@param`, `@return`, `@var`, `@template`, `@phpstan-ignore <id> (<reason>)`) only where native types cannot express them (generics, `list<...>`, array shapes, narrowed collections) and PHPStan (`level: max`) verifies them.
+  - Comment only the WHY (non-obvious invariants, Shopware/library version workarounds, security/concurrency constraints) or a single-line `@see` pointer to `docs/`.
+  - Keep agent and architecture guidance in `README.md` / `docs/`, with at most one concise entry-point pointer in `src/RhosonoDartSassCompiler.php`. Do not copy multi-line prose notices across internal classes or YAML files.
 - **Code quality:** All changes must pass:
   - PHP syntax lint (`php -l`)
   - PHPUnit (`vendor/bin/phpunit -c phpunit.xml.dist`)

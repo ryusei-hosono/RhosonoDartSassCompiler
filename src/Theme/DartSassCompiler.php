@@ -10,9 +10,6 @@ use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\Process\Process;
 
 /**
- * Compiles Shopware theme SCSS using a bundled native Dart Sass binary and
- * falls back to the decorated ScssPhpCompiler whenever native execution is unavailable.
- *
  * @phpstan-ignore shopware.internalClassExtends (ThemeCompiler, ThemeService, and ThemeController require AbstractScssCompiler)
  */
 final class DartSassCompiler extends AbstractScssCompiler

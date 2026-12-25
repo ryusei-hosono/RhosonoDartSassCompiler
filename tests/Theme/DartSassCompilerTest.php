@@ -435,7 +435,6 @@ final class RecordingLogger extends AbstractLogger
 
     /**
      * @param mixed $level
-     * @param string|\Stringable $message
      * @param array<mixed> $context
      */
     public function log($level, string|\Stringable $message, array $context = []): void

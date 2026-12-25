@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-26
+
+### Added
+
+- Code comments and PHPDocs guidelines in `CONTRIBUTING.md` (and community guidelines, PHPStan `level: max`, and PHPUnit CI checks added since `v1.0.0`).
+- Anonymized multi-store Shopware 6.7 benchmark figures (`docs/BENCHMARKS.md`) and README cross-references added since `v1.0.0`.
+
+### Changed
+
+- Removed redundant WHAT-summary prose from `DartSassCompiler` and duplicate `@param` type tag from `DartSassCompilerTest` while keeping PHPStan `level: max` type contracts, `@phpstan-ignore` reasons, and WHY-comments.
+
 ## [1.0.0] - 2026-12-21
 
 ### Added

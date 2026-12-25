@@ -1,7 +1,7 @@
 {
   "name": "rhosono/dart-sass-compiler",
   "description": "Decorates Shopware's ScssPhpCompiler with a standalone native Dart Sass binary and falls back to ScssPhpCompiler.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "shopware-platform-plugin",
   "license": "MIT",
   "keywords": [
